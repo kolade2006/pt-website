@@ -98,7 +98,7 @@ function serveStatic(req, res, pathname) {
     let requested = decodeURIComponent(pathname);
 
     if (requested === "/") {
-        requested = "/homepage.html";
+        requested = "/index.html";
     }
 
     // Never serve dotfiles, environment files or backend source over HTTP.

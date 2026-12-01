@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Fellowships | Praise Tabernacle RCCG</title>
+
+    <meta
+        name="description"
+        content="Find a house fellowship near you. Seven RCCG Praise Tabernacle centres across Ogombo and Ajah, with locations, leaders and phone numbers."
+    >
+
+    <meta name="theme-color" content="#172A45">
+
+    <meta property="og:title" content="House Fellowships | Praise Tabernacle">
+    <meta
+        property="og:description"
+        content="Find a house fellowship near you. Seven RCCG Praise Tabernacle centres across Ogombo and Ajah, with locations, leaders and phone numbers."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/church/church-building.jpg">
+
+    <link rel="icon" type="image/png" href="./image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- SOCIAL MEDIA BAR -->
+    <div class="social-bar">
+        <div class="social-container">
+
+            <p>Connect with us</p>
+
+            <div class="social-links">
+
+                <a
+                    href="https://youtube.com/@praisetabernacleogombo?si=vo1RauWNle8k1B4t"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Praise Tabernacle on YouTube"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                    </svg>
+                </a>
+
+                <a
+                    href="https://www.instagram.com/rccgpraise_tabernacle?rpxt=cnludXM5azhka2R0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Praise Tabernacle on Instagram"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+                    </svg>
+                </a>
+
+                <a
+                    href="https://www.facebook.com/rccgptogombo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Praise Tabernacle on Facebook"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html" class="brand">
+                <img
+                    src="./image.png"
+                    alt="Redeemed Christian Church of God logo"
+                    class="church-logo"
+                >
+
+                <div class="brand-text">
+                    <h1>Praise Tabernacle</h1>
+                    <span>RCCG Ogombo, Lagos</span>
+                </div>
+            </a>
+
+            <!-- MOBILE MENU TOGGLE -->
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- MAIN NAVIGATION -->
+            <nav class="main-navigation" id="main-navigation" aria-label="Main navigation">
+
+                <a href="index.html" class="nav-link">Home</a>
+
+                <a href="about.html" class="nav-link">About</a>
+
+                <div class="nav-dropdown-wrap">
+                    <button
+                        class="nav-link nav-dropdown-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="watch-events-dropdown"
+                        aria-haspopup="true"
+                    >
+                        <span>Watch &amp; Events</span>
+                        <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+
+                    <div class="nav-dropdown" id="watch-events-dropdown">
+                        <a href="watch-events.html">Watch &amp; Events Overview</a>
+                        <a href="watch-events.html#watch-online">Watch Online</a>
+                        <a href="watch-events.html#catch-up">Catch Up</a>
+                        <a href="watch-events.html#service-schedule">Service Schedule</a>
+                        <a href="watch-events.html#upcoming-events">Upcoming Events</a>
+                    </div>
+                </div>
+
+                <a href="house-fellowships.html" class="nav-link active" aria-current="page">Fellowships</a>
+
+                <a href="giving.html" class="nav-link">Giving</a>
+
+                <a href="contacts.html" class="nav-link">Contact</a>
+
+                <a
+                    href="https://youtube.com/@praisetabernacleogombo?si=vo1RauWNle8k1B4t"
+                    class="nav-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Watch on YouTube
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="inner-page-hero">
+            <div class="inner-page-hero-content">
+                <p class="section-label">HOUSE FELLOWSHIPS</p>
+                <h2>Find a Fellowship Near You</h2>
+                <p>Smaller gatherings across Ogombo and Ajah, where faith grows in community.</p>
+            </div>
+        </section>
+
+
+        <section class="fellowship-section">
+
+            <div class="section-container">
+
+                <div class="give-intro">
+                    <p class="section-label">OUR CENTRES</p>
+                    <h2>Seven Places to Belong</h2>
+                    <p>
+                        Our house fellowships meet in homes across Ogombo and
+                        Ajah. Each centre is led by a member of our church
+                        family. Find the one nearest to you and call the leader
+                        to confirm the meeting time before you visit.
+                    </p>
+                </div>
+
+
+                <div class="fellowship-grid">
+
+                    <article class="fellowship-card">
+                        <h3>Living Water House Fellowship</h3>
+                        <p class="fellowship-address">1, Apostle Fabuda Street, Greenland Estate II, Ogombo, Ajah, Lagos</p>
+                        <p class="fellowship-leader">Pastor Bamidele</p>
+                        <a class="fellowship-phone" href="tel:+2348137112580">0813 711 2580</a>
+                    </article>
+
+                    <article class="fellowship-card">
+                        <h3>House of His Glory</h3>
+                        <p class="fellowship-address">Rovers Estate, Owode, Ogombo, Ajah, Lagos</p>
+                        <p class="fellowship-leader">Bro. Adeleye</p>
+                        <a class="fellowship-phone" href="tel:+2349057320231">0905 732 0231</a>
+                    </article>
+
+                    <article class="fellowship-card">
+                        <h3>Jubilee House Fellowship</h3>
+                        <p class="fellowship-address">Road E, No. 2 Timidoyo Enclave, Alashela, Ogombo, Ajah, Lagos</p>
+                        <p class="fellowship-leader">Dcns. Okiki</p>
+                        <a class="fellowship-phone" href="tel:+2348108230288">0810 823 0288</a>
+                    </article>
+
+                    <article class="fellowship-card">
+                        <h3>Mercy Seat House Fellowship</h3>
+                        <p class="fellowship-address">10, Abdulrahmon Laderin Street, Oluaye Athena, Ogombo, Lagos</p>
+                        <p class="fellowship-leader">Dcn. Miracle</p>
+                        <a class="fellowship-phone" href="tel:+2349036674479">0903 667 4479</a>
+                    </article>
+
+                    <article class="fellowship-card">
+                        <h3>Covenant House Fellowship</h3>
+                        <p class="fellowship-address">13/15 Olive Garden Estate, Ogombo, Lagos</p>
+                        <p class="fellowship-leader">Bro. Aderemi</p>
+                        <a class="fellowship-phone" href="tel:+2348029813255">0802 981 3255</a>
+                    </article>
+
+                    <article class="fellowship-card">
+                        <h3>Abundance House Fellowship</h3>
+                        <p class="fellowship-address">18 Opiti Street, Ogombo, behind Deeper Life Church, Ogombo, Lagos</p>
+                        <p class="fellowship-leader">Sis. Oginni</p>
+                        <a class="fellowship-phone" href="tel:+2348033256110">0803 325 6110</a>
+                    </article>
+
+                    <article class="fellowship-card fellowship-card-online">
+                        <h3>Double Portion House Fellowship</h3>
+                        <p class="fellowship-address">Online</p>
+                        <p class="fellowship-leader">Pastor Elvis</p>
+                        <p class="fellowship-note">
+                            This centre meets online. Please contact the church
+                            office for details.
+                        </p>
+                    </article>
+
+                </div>
+
+
+                <p class="fellowship-footnote">
+                    Meeting days and times are being confirmed and will be
+                    added here. If you are unsure which centre is closest to
+                    you, call the church on
+                    <a href="tel:+2348139963392">+234 813 996 3392</a>.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="section-container footer-content">
+
+            <div class="footer-brand">
+
+                <div class="footer-brand-identity">
+
+                    <img
+                        src="./image.png"
+                        alt=""
+                        class="footer-logo"
+                        loading="lazy"
+                    >
+
+                    <div>
+                        <h2>Praise Tabernacle</h2>
+                        <p>RCCG Ogombo, Lagos</p>
+                    </div>
+
+                </div>
+
+                <address class="footer-address">
+                    <span class="footer-address-icon" aria-hidden="true">⌖</span>
+                    <span>
+                        Ogunremi Street, Ogombo,<br>
+                        Eti-Osa, Lagos, Nigeria.
+                    </span>
+                </address>
+                <div class="footer-contact">
+                    <a href="tel:+2348139963392">+234 813 996 3392</a>
+                    <a href="mailto:rccgpraisetabernacleogombo1@gmail.com">rccgpraisetabernacleogombo1@gmail.com</a>
+                    <p>Office hours: Sundays, 8:00am &ndash; 12:00pm</p>
+                </div>
+
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="watch-events.html">Watch &amp; Events</a>
+                <a href="house-fellowships.html" class="active" aria-current="page">House Fellowships</a>
+                <a href="giving.html">Giving</a>
+                <a href="contacts.html">Contact</a>
+                <a href="faq.html">Questions</a>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h3>Connect With Us</h3>
+
+                <a
+                    href="https://youtube.com/@praisetabernacleogombo?si=vo1RauWNle8k1B4t"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    YouTube
+                </a>
+
+                <a
+                    href="https://www.instagram.com/rccgpraise_tabernacle?rpxt=cnludXM5azhka2R0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+
+                <a
+                    href="https://www.facebook.com/rccgptogombo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Facebook
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="current-year"></span>
+                Praise Tabernacle, RCCG Ogombo. All rights reserved.
+            </p>
+            <p class="footer-privacy">
+                We only use the details you send us to reply to your
+                enquiry, and we never share them with anyone else.
+            </p>
+
+
+        </div>
+
+    </footer>
+
+
+    <script src="./script.js"></script>
+</body>
+</html>

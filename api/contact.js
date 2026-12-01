@@ -21,7 +21,9 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 // CHURCH_EMAIL is the preferred name. CONTACT_TO_EMAIL remains supported
 // for existing deployments.
 const CONTACT_TO_EMAIL =
-    process.env.CHURCH_EMAIL || process.env.CONTACT_TO_EMAIL || "";
+    process.env.CHURCH_EMAIL ||
+    process.env.CONTACT_TO_EMAIL ||
+    "rccgpraisetabernacleogombo1@gmail.com";
 const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "";
 const CONTACT_REPLY_TO = process.env.CONTACT_REPLY_TO || "";
 

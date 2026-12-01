@@ -1,0 +1,879 @@
+{
+  "$schema_version": "1.0.0",
+  "updated": "2026-11-29",
+  "description": "Single source of truth for Praise Tabernacle church content. Consumed by the public website, the future admin dashboard, and the AI chatbot. Only records with status 'verified_approved' may be published.",
+  "status_legend": {
+    "awaiting_information": "Requested, not yet supplied.",
+    "supplied_unverified": "Provided or found on the existing site, not yet confirmed by church leadership.",
+    "verified_approved": "Confirmed by an authorised church leader; safe to publish.",
+    "not_applicable": "Church has confirmed this does not apply."
+  },
+  "approval_authority": {
+    "role": "Pastor",
+    "name": "Pastor Kayode Akintolu",
+    "status": "verified_approved",
+    "notes": "Site owner confirmed on 2026-11-29 that the pastor has approved all information supplied, including the two account details. The role 'pastor' is confirmed; the name is recorded as Pastor Kayode Akintolu because he is the Pastor in charge and no other approving person was named. Confirm if approval actually comes from someone else."
+  },
+  "build_notes": [
+    "Omit A2 history, A3 year established and A6 core values until supplied; do not render placeholders.",
+    "Omit B3 and B6 biography blocks; do not render placeholders.",
+    "Keep the B5 photograph placeholder until a photo is supplied.",
+    "Show C8–C10 RCCG-wide programmes on the Watch & Events page only.",
+    "Do not build a Ministries page until descriptions, meeting times and leaders are supplied.",
+    "Do not build Plan a Visit or Membership pages until Section E information is supplied.",
+    "Upcoming Events and the homepage carousel show the three supplied posters only; no placeholder slides.",
+    "Do not render live-stream, podcast, TikTok, Telegram or WhatsApp-channel elements; the church does not use them.",
+    "The Olive Center is the name of the church building; use it as the venue name.",
+    "The Faith Clinic carousel slide uses the short summary only; the full write-up and Mark 11:23 (NIV) go in the service detail.",
+    "Giving page may show only the two approved Zenith Bank accounts: Tithes and Offering (1015865372) and Building Project (1016615945). The Welfare account must never be published.",
+    "Do not render an online-giving or card-payment button; the church has no online giving platform.",
+    "House fellowships get their own page (house-fellowships.html) linked from the main navigation and footer; do not bury seven centres inside Contact or the FAQ.",
+    "Replace the About page WHO WE ARE image (./image copy.png) with assets/church/church-building.jpg.",
+    "Prayer requests and testimonies both route to rccgpraisetabernacleogombo1@gmail.com."
+  ],
+  "church_identity": {
+    "official_name": {
+      "value": "RCCG Praise Tabernacle",
+      "status": "supplied_unverified",
+      "notes": "Parish designation: Ogombo."
+    },
+    "denomination": {
+      "value": "Redeemed Christian Church of God (RCCG)",
+      "status": "supplied_unverified",
+      "notes": null
+    },
+    "parish_structure": {
+      "value": "RCCG Lagos Province 46, Region 51; Parish: RCCG Praise Tabernacle, Ogombo",
+      "status": "supplied_unverified",
+      "notes": null
+    },
+    "year_established": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": "Skipped in Category A; not supplied."
+    },
+    "history": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": "Skipped in Category A; not supplied."
+    },
+    "vision": {
+      "value": "Raising an exemplary company of believers globally to celebrate God's presence, to demonstrate His love, communicate His Word, cultivate His character and build His family.",
+      "status": "supplied_unverified",
+      "notes": null
+    },
+    "mission": {
+      "value": "At RCCG Praise Tabernacle Ogombo, our mission is to build a church with a strong spiritual atmosphere of worship, faith, and purity. Where every member is released into his or her destiny in God; Built up in the image of Christ Jesus and taking the world for Christ.",
+      "status": "supplied_unverified",
+      "notes": "Vision text was repeated in the supplied message; removed as a duplicate."
+    },
+    "core_values": {
+      "value": [],
+      "status": "awaiting_information",
+      "notes": "Skipped in Category A; not supplied."
+    },
+    "introduction": {
+      "value": "RCCG Praise Tabernacle, Ogombo is a place of intense worship, praise and joy. A place of His encounter.\n\nHere at RCCG Praise Tabernacle Ogombo, we are passionate about you being released into your destiny in God and built up in the image of Christ Jesus.\n\nIt is a place where everyone is transformed to take their place in the nation and in the world. Our church is one where the purpose is discovered, vision is received and destiny fulfilled.",
+      "status": "supplied_unverified",
+      "notes": "Only the capitalisation of 'joy' was normalised."
+    },
+    "motto_or_tagline": {
+      "value": "John 15:16",
+      "status": "supplied_unverified",
+      "notes": "Motto is expressed as a scripture rather than a tagline."
+    },
+    "motto_scripture": {
+      "reference": "John 15:16",
+      "translation": "KJV",
+      "text": "Ye have not chosen me, but I have chosen you, and ordained you, that ye should go and bring forth fruit, and that your fruit should remain: that whatsoever ye shall ask of the Father in my name, he may give it you.",
+      "show_reference": true,
+      "show_full_verse": true,
+      "design": "compact quote band",
+      "placement": "Homepage, after the Welcome section and before Our Services",
+      "status": "supplied_unverified",
+      "notes": "Design approved in principle; implementation deferred to Phase 3."
+    }
+  },
+  "location": {
+    "address_line_1": {
+      "value": "Ogunremi Street, Ogombo",
+      "status": "verified_approved",
+      "notes": "Street confirmed correct by the site owner on 2026-11-29. No building number or landmark supplied."
+    },
+    "address_line_2": {
+      "value": "Eti-Osa, Lagos, Nigeria",
+      "status": "verified_approved",
+      "notes": null
+    },
+    "city": {
+      "value": "Lagos",
+      "status": "verified_approved",
+      "notes": null
+    },
+    "state": {
+      "value": "Lagos",
+      "status": "verified_approved",
+      "notes": null
+    },
+    "country": {
+      "value": "Nigeria",
+      "status": "verified_approved",
+      "notes": null
+    },
+    "google_maps_url": {
+      "value": "https://www.google.com/maps/search/?api=1&query=RCCG%20Praise%20Tabernacle%20Ogombo%2C%20Ogunremi%20St%2C%20Eti-Osa%2C%20Lagos",
+      "status": "verified_approved",
+      "notes": "Site owner confirmed the existing Google Maps query is correct (2026-11-29)."
+    },
+    "directions_url": {
+      "value": "https://www.google.com/maps/dir/?api=1&destination=RCCG%20Praise%20Tabernacle%20Ogombo%2C%20Ogunremi%20St%2C%20Eti-Osa%2C%20Lagos",
+      "status": "verified_approved",
+      "notes": "Built from the confirmed map query."
+    },
+    "landmark_notes": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": "No landmark supplied."
+    },
+    "parking": {
+      "value": "Not supplied",
+      "status": "not_applicable",
+      "notes": "Do not render a parking section."
+    },
+    "postal_address": {
+      "value": "None separate — use the street address.",
+      "status": "not_applicable",
+      "notes": "Site owner confirmed no separate postal address."
+    }
+  },
+  "contact": {
+    "phone_primary": {
+      "value": "+234 813 996 3392",
+      "status": "verified_approved",
+      "notes": "Confirmed by the site owner 2026-11-29."
+    },
+    "phone_secondary": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "No second line supplied."
+    },
+    "whatsapp": {
+      "value": "2348139963392",
+      "status": "verified_approved",
+      "notes": "Same number as phone_primary. Stored in international format for wa.me links; display as +234 813 996 3392."
+    },
+    "email": {
+      "value": "rccgpraisetabernacleogombo1@gmail.com",
+      "status": "verified_approved",
+      "notes": "Confirmed by the site owner 2026-11-29. Use as the contact-form recipient."
+    },
+    "office_hours": {
+      "value": "Sundays, 8:00am–12:00pm only. No office hours on other days.",
+      "status": "verified_approved",
+      "notes": "Confirmed 2026-11-29."
+    },
+    "pastoral_contact": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Site owner confirmed there is no separate published pastoral or emergency contact. Do not render."
+    }
+  },
+  "social_links": {
+    "youtube": {
+      "value": "https://youtube.com/@praisetabernacleogombo",
+      "status": "verified_approved",
+      "notes": "Channel ID UCVRMUU9ygtCbnBRjeH8b37w; feed verified live 2026-11-28."
+    },
+    "instagram": {
+      "value": "https://www.instagram.com/rccgpraise_tabernacle",
+      "status": "verified_approved",
+      "notes": null
+    },
+    "facebook": {
+      "value": "https://www.facebook.com/rccgptogombo",
+      "status": "verified_approved",
+      "notes": null
+    },
+    "tiktok": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Church does not use this platform. Do not render."
+    },
+    "x_twitter": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Church does not use this platform. Do not render."
+    },
+    "telegram": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Church does not use this platform. Do not render."
+    },
+    "whatsapp_channel": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Church does not use this platform. Do not render."
+    }
+  },
+  "media": {
+    "youtube_channel_id": {
+      "value": "UCVRMUU9ygtCbnBRjeH8b37w",
+      "status": "supplied_unverified",
+      "notes": null
+    },
+    "live_stream_schedule": {
+      "value": "The church does not stream services live yet.",
+      "status": "not_applicable",
+      "notes": "Do not render a live player, countdown or watch-live button. Link to the YouTube channel instead."
+    },
+    "sermon_archive_notes": {
+      "value": "Keep the automatic latest-8 videos gallery from the YouTube feed.",
+      "status": "verified_approved",
+      "notes": "No manual playlists or series requested."
+    },
+    "podcast_url": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "No podcast. Do not render."
+    },
+    "media_contact": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": "Internal only; not published."
+    },
+    "embedding_permission": {
+      "value": "Church confirms it is happy for its YouTube videos and thumbnails to be embedded on the site.",
+      "status": "verified_approved",
+      "notes": null
+    }
+  },
+  "leaders": [
+    {
+      "id": "senior_pastor",
+      "order": 1,
+      "name": "Pastor Kayode Akintolu",
+      "role": "Pastor in-charge of Parish",
+      "bio": null,
+      "bio_status": "awaiting_information",
+      "bio_placeholder": false,
+      "photo": "assets/pastors/pastor-kayode-akintolu.jpg",
+      "photo_status": "supplied_unverified",
+      "photo_placeholder": false,
+      "profile_status": "supplied_unverified"
+    },
+    {
+      "id": "senior_pastor_wife",
+      "order": 2,
+      "name": "Pastor Abimbola Akintolu",
+      "role": "Wife of Pastor in-charge of Parish",
+      "bio": null,
+      "bio_status": "awaiting_information",
+      "bio_placeholder": false,
+      "photo": null,
+      "photo_status": "awaiting_information",
+      "photo_placeholder": true,
+      "profile_status": "supplied_unverified"
+    },
+    {
+      "id": "assistant_pastor",
+      "order": 3,
+      "name": "Pastor Godswill Ihrieoma",
+      "role": "Assistant Pastor",
+      "bio": null,
+      "bio_status": "awaiting_information",
+      "bio_placeholder": false,
+      "photo": "assets/pastors/pastor-godswill-ihrieoma.jpg",
+      "photo_status": "supplied_unverified",
+      "photo_placeholder": false,
+      "profile_status": "supplied_unverified"
+    },
+    {
+      "id": "assistant_pastor_wife",
+      "order": 4,
+      "name": "Dcns. Anna Godswill",
+      "role": "Wife of Assistant Pastor",
+      "bio": null,
+      "bio_status": "awaiting_information",
+      "bio_placeholder": false,
+      "photo": "assets/pastors/dcns-anna-godswill.jpg",
+      "photo_status": "supplied_unverified",
+      "photo_placeholder": false,
+      "profile_status": "supplied_unverified",
+      "notes": "New profile requested by the site owner; pastors section expands from three cards to four."
+    }
+  ],
+  "services": [
+    {
+      "id": "sunday_early_risers",
+      "category": "sunday",
+      "name": "Early Risers (1st Service)",
+      "day": "Sunday",
+      "start": "08:00",
+      "end": "09:00",
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "sunday_praise_service",
+      "category": "sunday",
+      "name": "Praise Service (2nd Service)",
+      "day": "Sunday",
+      "start": "10:00",
+      "end": "11:30",
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "sunday_school",
+      "category": "sunday",
+      "name": "Sunday School",
+      "day": "Sunday",
+      "start": "09:00",
+      "end": "09:50",
+      "notes": "Every other Sunday. On combined/Thanksgiving Sundays: 08:00–08:50.",
+      "needs_confirmation": true,
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "digging_deep",
+      "category": "weekday",
+      "name": "Digging Deep",
+      "day": "Tuesday",
+      "start": "18:30",
+      "end": "19:30",
+      "notes": "Same time as Faith Clinic, different day. Confirmed 2026-11-29.",
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "faith_clinic",
+      "category": "weekday",
+      "name": "Faith Clinic",
+      "day": "Thursday",
+      "start": "18:30",
+      "end": "19:30",
+      "notes": "Same time as Digging Deep, different day. Confirmed 2026-11-29.",
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "thanksgiving_sunday",
+      "category": "special",
+      "name": "Thanksgiving Sunday",
+      "recurrence": "1st Sunday of the month",
+      "start": "09:00",
+      "end": "11:30",
+      "notes": "Morning combined service. Confirmed 2026-11-29.",
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "youths_young_adults_sunday",
+      "category": "special",
+      "name": "Youths and Young Adults Sunday",
+      "recurrence": "3rd Sunday of the month",
+      "times": [
+        {
+          "start": "08:00",
+          "end": "09:00"
+        },
+        {
+          "start": "10:00",
+          "end": "11:30"
+        }
+      ],
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "holy_communion",
+      "category": "special",
+      "name": "Holy Communion Service",
+      "recurrence": "1st Sunday of the month",
+      "start": "17:00",
+      "end": "17:30",
+      "notes": "Evening service; 30-minute duration confirmed 2026-11-29.",
+      "page": "homepage_and_watch",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "children_church",
+      "category": "children",
+      "name": "Children's Church",
+      "day": "Sunday",
+      "schedule": "Runs alongside the main church schedule",
+      "age_range": "2–18",
+      "proposed_classes": [
+        {
+          "label": "Toddlers",
+          "ages": "2–4"
+        },
+        {
+          "label": "Lower Primary",
+          "ages": "5–7"
+        },
+        {
+          "label": "Upper Primary",
+          "ages": "8–10"
+        },
+        {
+          "label": "Pre-Teens",
+          "ages": "11–13"
+        },
+        {
+          "label": "Teens",
+          "ages": "14–18"
+        }
+      ],
+      "assumption": true,
+      "notes": "Five-band structure approved by the site owner on 2026-11-29; the Children's Ministry may replace names or cut-offs later.",
+      "page": "future_visit_page",
+      "status": "verified_approved"
+    }
+  ],
+  "programmes": [
+    {
+      "id": "rccg_holy_ghost_service",
+      "name": "RCCG Holy Ghost Service",
+      "scope": "RCCG worldwide",
+      "recurrence": "First Friday of every month",
+      "time": "19:00",
+      "timezone": "WAT",
+      "venue": "Redemption City, KM 46 Lagos–Ibadan Expressway, Mowe, Ogun State",
+      "page": "watch_events_only",
+      "status": "supplied_unverified",
+      "source": "rccg.org and published service reports"
+    },
+    {
+      "id": "rccg_annual_convention_2026",
+      "name": "RCCG Annual Convention 2026",
+      "theme": "The Mountain Movers",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-09",
+      "venue": "Redemption City, KM 46 Lagos–Ibadan Expressway",
+      "daily_schedule": [
+        {
+          "label": "Early worship",
+          "start": "08:00",
+          "end": "09:30"
+        },
+        {
+          "label": "Morning session",
+          "start": "10:00",
+          "end": "11:30"
+        },
+        {
+          "label": "Afternoon",
+          "start": "15:00",
+          "end": "16:30"
+        },
+        {
+          "label": "Evening",
+          "start": "17:00",
+          "end": "18:30"
+        },
+        {
+          "label": "Plenary",
+          "start": "20:00",
+          "end": null
+        }
+      ],
+      "page": "watch_events_only",
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "rccg_holy_ghost_congress_2026",
+      "name": "RCCG Holy Ghost Congress 2026",
+      "theme": "The Lord of Hosts",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-12",
+      "venue": "Redemption City, KM 46 Lagos–Ibadan Expressway",
+      "page": "watch_events_only",
+      "status": "supplied_unverified",
+      "notes": "Official rccg.org flyer says 7–12 December; some third-party calendars say 7–13. Confirm the final day."
+    }
+  ],
+  "ministries": [
+    {
+      "id": "childrens_ministry",
+      "category_id": "D2",
+      "name": "Children's Ministry",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "choir_music",
+      "category_id": "D3",
+      "name": "Choir / Music",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "ushering",
+      "category_id": "D4",
+      "name": "Ushering",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "media",
+      "category_id": "D5",
+      "name": "Media",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "evangelism",
+      "category_id": "D6",
+      "name": "Evangelism",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "welfare",
+      "category_id": "D7",
+      "name": "Welfare",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "prayer_department",
+      "category_id": "D8",
+      "name": "Prayer Department",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "sanitation",
+      "category_id": "D10",
+      "name": "Sanitation",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    },
+    {
+      "id": "technical_sound",
+      "category_id": "D11",
+      "name": "Technical / Sound",
+      "exists": true,
+      "description": null,
+      "meeting": null,
+      "leader": null,
+      "status": "awaiting_information",
+      "notes": "Existence confirmed 2026-11-29; details pending."
+    }
+  ],
+  "events": [
+    {
+      "id": "children_christmas_party_2026",
+      "title": "Children Church Christmas Party",
+      "description": "Come, let's celebrate the birth of our Lord Jesus Christ together in joy and love! All children are welcome.",
+      "date": "2026-12-13",
+      "time": "08:00",
+      "venue": "The Olive Center (Church Auditorium), Aresco Road, Ogombo",
+      "poster": "assets/events/children-christmas-party-2026.jpg",
+      "recurrence": "one_off",
+      "registration": "none required",
+      "contact": null,
+      "status": "supplied_unverified"
+    },
+    {
+      "id": "share_joy_with_others_2026",
+      "title": "Share Joy With Others",
+      "organiser": "Welfare Department",
+      "description": "Be a blessing to someone this season.",
+      "date": "2026-12-20",
+      "time": null,
+      "venue": "The Olive Center (Church Auditorium), Aresco Road, Ogombo",
+      "poster": "assets/events/share-joy-with-others-2026.jpg",
+      "recurrence": "one_off",
+      "registration": "none required",
+      "contact": null,
+      "status": "supplied_unverified",
+      "notes": "No start time supplied; omit the time from the display. Poster contains Welfare bank account details, which are excluded from the website entirely at the site owner's instruction and are not transcribed here."
+    },
+    {
+      "id": "faith_clinic",
+      "title": "Faith Clinic",
+      "description": "Faith Clinic is designed to encourage and build faith in believers in their prayer lives and daily walk with God.",
+      "recurrence": "weekly",
+      "day": "Thursday",
+      "time": "18:30",
+      "venue": "The Olive Center, Aresco Road, Ogombo, Lagos",
+      "poster": "assets/events/faith-clinic.jpg",
+      "status": "supplied_unverified",
+      "notes": "Recurring service already in the schedule. The Olive Center confirmed by the site owner as the name of the church building. Full description and Mark 11:23 (NIV) belong in the service detail, not the carousel slide.",
+      "description_full": "Functioning without faith in God makes life meaningless. Faith Clinic is designed to encourage and build faith in believers in their prayer lives and daily walk with God.",
+      "scripture": {
+        "reference": "Mark 11:23",
+        "version": "NIV",
+        "text": "Therefore, I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours."
+      },
+      "slide_summary": "A weekly clinic that builds faith in believers for prayer and daily walk with God."
+    }
+  ],
+  "membership": {
+    "how_to_join": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "visitor_procedure": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "membership_registration": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "water_baptism": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "holy_spirit_baptism": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "discipleship_class": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "membership_class_schedule": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "new_believer_follow_up": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "child_dedication": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "wedding_enquiries": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    }
+  },
+  "giving": {
+    "publishable": true,
+    "accounts": [
+      {
+        "id": "tithes_offering",
+        "purpose": "Tithes and Offering",
+        "bank": "Zenith Bank plc",
+        "account_name": "RCCG Praise Tabernacle",
+        "account_number": "1015865372",
+        "status": "verified_approved",
+        "notes": "Supplied and approved by the pastor, 2026-11-29."
+      },
+      {
+        "id": "building_project",
+        "purpose": "Building Project",
+        "bank": "Zenith Bank plc",
+        "account_name": "RCCG Praise Tabernacle Project",
+        "account_number": "1016615945",
+        "status": "verified_approved",
+        "notes": "Supplied and approved by the pastor, 2026-11-29."
+      },
+      {
+        "id": "welfare",
+        "purpose": "Welfare",
+        "bank": "Zenith Bank",
+        "account_name": "Praise Tabernacle Welfare",
+        "account_number": "1228510456",
+        "status": "verified_approved",
+        "notes": "Read from the Share Joy With Others poster. Added on the site owner's instruction on 2026-11-29, reversing the earlier exclusion."
+      }
+    ],
+    "instructions": {
+      "value": "Tithes and offerings, building project contributions and welfare giving may be paid by direct bank transfer to the accounts listed.",
+      "status": "verified_approved",
+      "notes": "Three accounts approved: Tithes and Offering, Building Project and Welfare."
+    },
+    "online_platform": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "No online giving platform. Do not render a Paystack/Flutterwave/card-giving button."
+    },
+    "receipt_process": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "No receipt or acknowledgement process to publish."
+    },
+    "written_approval": {
+      "value": "Pastor has approved all information supplied for the website, including the two account details.",
+      "status": "verified_approved",
+      "notes": "Recorded 2026-11-29. Approving authority is the pastor."
+    },
+    "mode": "bank_details",
+    "excluded": []
+  },
+  "policies": {
+    "privacy_policy": {
+      "value": "We only use the details you send us to reply to your enquiry, and we never share them with anyone else.",
+      "status": "verified_approved",
+      "notes": "Short footer privacy note approved by the site owner 2026-11-29. Covers the contact, prayer request and testimony forms."
+    },
+    "photo_consent": {
+      "value": "Church consent confirmed by the site owner on 2026-11-28 for all supplied pastoral photographs.",
+      "status": "verified_approved",
+      "notes": "Applies to assets/pastors/pastor-kayode-akintolu.jpg, pastor-godswill-ihrieoma.jpg and dcns-anna-godswill.jpg."
+    }
+  },
+  "faqs": [
+    {
+      "id": "faq_plan",
+      "status": "approved_to_build",
+      "notes": "Build a short FAQ using confirmed content only: service times, address, what to expect on Sunday, how to give, house fellowships, contact details. Invent nothing."
+    }
+  ],
+  "announcements": [],
+  "additional": {
+    "service_languages": {
+      "value": null,
+      "status": "awaiting_information",
+      "notes": null
+    },
+    "dress_code": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Skipped by the site owner."
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Skipped by the site owner."
+    },
+    "prayer_request_pathway": {
+      "value": "Prayer requests may be sent to rccgpraisetabernacleogombo1@gmail.com.",
+      "status": "verified_approved",
+      "notes": "Approved 2026-11-29."
+    },
+    "newsletter": {
+      "value": null,
+      "status": "not_applicable",
+      "notes": "Skipped; no newsletter exists."
+    },
+    "testimony_pathway": {
+      "value": "Testimonies may be sent to rccgpraisetabernacleogombo1@gmail.com.",
+      "status": "verified_approved",
+      "notes": "Approved 2026-11-29."
+    }
+  },
+  "house_fellowships": {
+    "intro": "Our house fellowships meet across Ogombo and Ajah. Find the centre nearest you and call the leader to confirm the meeting time.",
+    "status": "supplied_unverified",
+    "placement": "Dedicated page: house-fellowships.html, linked from the main navigation and the footer",
+    "centres": [
+      {
+        "id": "living_water",
+        "name": "Living Water House Fellowship",
+        "address": "1, Apostle Fabuda Street, Greenland Estate II, Ogombo, Ajah, Lagos",
+        "leader": "Pastor Bamidele",
+        "phone_display": "0813 711 2580",
+        "phone_tel": "+2348137112580"
+      },
+      {
+        "id": "house_of_his_glory",
+        "name": "House of His Glory",
+        "address": "Rovers Estate, Owode, Ogombo, Ajah, Lagos",
+        "leader": "Bro. Adeleye",
+        "phone_display": "0905 732 0231",
+        "phone_tel": "+2349057320231"
+      },
+      {
+        "id": "jubilee",
+        "name": "Jubilee House Fellowship",
+        "address": "Road E, No. 2 Timidoyo Enclave, Alashela, Ogombo, Ajah, Lagos",
+        "leader": "Dcns. Okiki",
+        "phone_display": "0810 823 0288",
+        "phone_tel": "+2348108230288"
+      },
+      {
+        "id": "mercy_seat",
+        "name": "Mercy Seat House Fellowship",
+        "address": "10, Abdulrahmon Laderin Street, Oluaye Athena, Ogombo, Lagos",
+        "leader": "Dcn. Miracle",
+        "phone_display": "0903 667 4479",
+        "phone_tel": "+2349036674479"
+      },
+      {
+        "id": "covenant",
+        "name": "Covenant House Fellowship",
+        "address": "13/15 Olive Garden Estate, Ogombo, Lagos",
+        "leader": "Bro. Aderemi",
+        "phone_display": "0802 981 3255",
+        "phone_tel": "+2348029813255"
+      },
+      {
+        "id": "double_portion",
+        "name": "Double Portion House Fellowship",
+        "address": "Online",
+        "leader": "Pastor Elvis",
+        "phone_display": null,
+        "phone_tel": null,
+        "needs_confirmation": "Online centre: no joining link, platform or contact number supplied."
+      },
+      {
+        "id": "abundance",
+        "name": "Abundance House Fellowship",
+        "address": "18 Opiti Street, Ogombo, behind Deeper Life Church, Ogombo, Lagos",
+        "leader": "Sis. Oginni",
+        "phone_display": "0803 325 6110",
+        "phone_tel": "+2348033256110"
+      }
+    ]
+  },
+  "assets": {
+    "about_who_we_are_image": {
+      "current": "image copy.png",
+      "replace_with": "assets/church/church-building.jpg",
+      "description": "Exterior of the church building — white tent structure with the RCCG Praise Tabernacle Ogombo logo.",
+      "dimensions": "1500 × 758",
+      "status": "verified_approved",
+      "notes": "Site owner asked for this to replace the unverified stock photograph in the WHO WE ARE section of about.html (currently ./image copy.png)."
+    }
+  }
+}

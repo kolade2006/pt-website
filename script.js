@@ -943,12 +943,56 @@ function initContactForm() {
 
 
 // =========================================
+// STICKY HEADER SHADOW
+// =========================================
+
+function initStickyHeader() {
+    const header = document.querySelector(".site-header");
+
+    if (!header) {
+        return;
+    }
+
+    const desktop = window.matchMedia("(min-width: 901px)");
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+
+        if (!desktop.matches) {
+            header.classList.remove("is-stuck");
+            return;
+        }
+
+        const stuck = header.getBoundingClientRect().top <= 0;
+
+        header.classList.toggle("is-stuck", stuck);
+    }
+
+    function onScroll() {
+        if (ticking) {
+            return;
+        }
+
+        ticking = true;
+
+        window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    desktop.addEventListener("change", update);
+    update();
+}
+
+
+// =========================================
 // INITIALISE
 // =========================================
 
 document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
     setupEventCarousel(carousel);
 });
+initStickyHeader();
 initMapEmbed();
 initContactForm();
 applyCuratedVideos();

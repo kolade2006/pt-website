@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/homepage.html"
+      "destination": "/index.html"
     }
   ],
   "headers": [

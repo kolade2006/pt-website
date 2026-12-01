@@ -12,14 +12,18 @@ small serverless functions in `api/`, with **no npm dependencies**.
 
 | Feature | Where |
 | --- | --- |
-| Automatic event photo carousel | `homepage.html` (top of the page) and `watch-events.html` (Upcoming Events) |
-| Three-column Sunday / Weekday / Special service schedule | `homepage.html` and `watch-events.html` (identical markup) |
-| Automatic latest YouTube video | `homepage.html` Watch Live section + `/api/youtube-videos` |
-| Church address | Footer on all four pages |
-| Meet Our Pastors (three portraits) | `about.html` (after Mission & Vision) |
-| Catch Up video gallery (8 videos, 4 per row) | `watch-events.html` (after the online section) |
-| Catch Up navigation item | Watch & Events dropdown on all pages |
-| Verified Google Maps embed | `contacts.html` (form left, tall map right, above the footer) |
+| Automatic event poster carousel | `index.html` (top of the page) and `watch-events.html` (Upcoming Events) |
+| Scripture band (John 15:16, KJV) | `index.html` (after the welcome section) |
+| Sunday / Weekday / Special service schedule | `index.html` and `watch-events.html` (identical markup) |
+| Automatic latest YouTube video | `index.html` Watch section + `/api/youtube-videos` |
+| Catch Up video gallery (8 videos, 4 per row) | `watch-events.html` |
+| RCCG-wide programmes | `watch-events.html` (Holy Ghost Service, Convention, Congress) |
+| House fellowship directory (7 centres) | `house-fellowships.html` |
+| Giving (three Zenith Bank accounts) | `giving.html` |
+| Frequently asked questions | `faq.html` |
+| Church address, phone, email, office hours | Footer on every page |
+| Meet Our Pastors (three portraits, one placeholder) | `about.html` |
+| Verified Google Maps embed | `contacts.html` (form left, map right, above the footer) |
 | Working contact form | `contacts.html` + `api/contact.js` |
 | Automatic YouTube video feed | `api/youtube-videos.js` |
 
@@ -37,8 +41,10 @@ npm run dev
 Then open:
 
 ```
-http://localhost:5503
+http://localhost:5503/
 ```
+
+`/` serves `index.html`. Every page is reachable from the navigation.
 
 In development mode the form validates submissions and writes them to
 `.dev/contact-messages.jsonl`. It deliberately reports that no email or
@@ -62,7 +68,7 @@ recommended deployment is **Vercel**:
    **Project Settings -> Environment Variables**.
 5. Deploy. Vercel serves the HTML/CSS/JS files and automatically exposes
    `api/contact.js` and `api/youtube-videos.js`. The included `vercel.json`
-   rewrites `/` to `homepage.html` and adds basic security headers.
+   rewrites `/` to `index.html` and adds basic security headers.
 
 The same functions run on any Node 18+ host that supports the `(req, res)`
 handler shape. Netlify would require moving them to `netlify/functions` and
@@ -340,86 +346,98 @@ message appears instead of a broken image.
 
 ---
 
-## 6. Placeholders to replace
+## 6. Content status
 
-### Event carousel - `homepage.html`
+Every page carries the church's own verified content. No section is rendered
+just to hold a promise, and no text is invented.
 
-Five slides are marked `EVENT PHOTO 1` to `EVENT PHOTO 5`. Replace each
-`<div class="carousel-placeholder ...">` with:
+### 6.1 The one photograph still missing - `about.html`
+
+Pastor Abimbola Akintolu's portrait is the only placeholder left on the site.
+Replace the `.pastor-photo-placeholder` element with:
 
 ```html
-<img src="event-photo-1.jpg" alt="Description of the event">
+<img src="./assets/pastors/pastor-abimbola-akintolu.jpg" alt="Pastor Abimbola Akintolu">
 ```
 
-To add a slide, duplicate one `<article class="carousel-slide">` block. The
-dots, arrows, autoplay and swipe support pick it up automatically.
+Keep the same four-column order: Pastor in Charge, Wife of the Pastor in Charge,
+Assistant Pastor, Wife of the Assistant Pastor.
 
-### Service schedule - `homepage.html` and `watch-events.html`
+### 6.2 Open items
 
-The same markup appears on both pages, and the two copies must stay identical.
-Update both at the same time. Each row is a single line with the service name,
-a dash and the time:
+These are recorded in `content/content-register.md` and are deliberately absent
+from the site until the church supplies them:
+
+- House fellowship meeting days and times.
+- Double Portion online centre joining details.
+- Media or communications contact for press enquiries.
+- Department descriptions.
+
+When one arrives, add it to `content/church-content.json` first, then to the
+page, then update the register.
+
+### 6.3 Event carousel - `index.html` and `watch-events.html`
+
+Each slide uses the poster treatment: a blurred copy of the same image sits
+behind the original, so portrait flyers stay fully visible in the wide band.
+
+To add a slide, duplicate one `<article class="carousel-slide">` block and
+change both `src` values and the `alt` text. Dots, arrows, autoplay, keyboard
+and swipe support are generated automatically by `script.js`.
+
+### 6.4 Service schedule - `index.html` and `watch-events.html`
+
+The same three-column markup appears on both pages, so edit both together:
+
+- **Sunday** - Early Risers 8:00-9:00am, Sunday School 9:00-9:50am, Praise
+  Service 10:00-11:30am.
+- **Weekdays** - Digging Deep Tuesday 6:30-7:30pm, Faith Clinic Thursday
+  6:30-7:30pm.
+- **Special** - Thanksgiving Sunday 1st Sunday 9:00am, Youths & Young Adults
+  Sunday 3rd Sunday, Holy Communion 1st Sunday 5:00pm.
+
+Each row is:
 
 ```html
 <li>
-  <span class="service-name">Sunday Worship Service</span>
+  <span class="service-name">Digging Deep</span>
   <span class="service-separator" aria-hidden="true">&ndash;</span>
-  <span class="service-time">9:00 AM</span>
+  <span class="service-time">Tue, 6:30pm &ndash; 7:30pm</span>
 </li>
 ```
 
-The three columns are `Sunday`, `Weekdays` and `Special Services`. Replace the
-placeholder names and `Time to be confirmed` values with the confirmed
-schedule. The number of list items can be changed freely.
+### 6.5 Giving - `giving.html`
 
-### Latest YouTube video - `homepage.html`
+Three Zenith Bank accounts: Tithes and Offering, Building Project and Welfare.
+Copy the numbers character for character. They are displayed with
+`user-select: all` so a visitor can copy one with a single click, and they must
+never be reformatted, spaced or shortened.
 
-Automatic once the API is deployed. To pin one specific video manually, set the
-card's `href` to the video URL and add `data-video-id="VIDEO_ID"`.
+There is no online payment button, because the church does not collect payments
+online.
 
-### Church address - footer on all pages
+### 6.6 House fellowships - `house-fellowships.html`
 
-The footer currently uses the publicly listed address for RCCG Praise
-Tabernacle Ogombo:
+Seven centres, each with its address, leader and phone number. Six meet in
+homes across Ogombo and Ajah; Double Portion meets online. No meeting times are
+shown until they are confirmed.
 
-```
-Ogunremi Street, Ogombo,
-Eti-Osa, Lagos, Nigeria.
-```
+### 6.7 Contact details
 
-Confirm this wording with the church office and update all four footers if it
-changes. The Contact page location card repeats the same address.
+Phone and WhatsApp: `+234 813 996 3392`.
+Email: `rccgpraisetabernacleogombo1@gmail.com`.
+Office hours: Sundays, 8:00am - 12:00pm.
 
-### Pastors - `about.html`
+These appear in the footer of every page and on `contacts.html`. Change them in
+all eight places if they ever change.
 
-For each profile, replace the `.pastor-photo-placeholder` element with:
+### 6.8 Google Maps - `contacts.html`
 
-```html
-<img src="pastor-name.jpg" alt="Pastor's name">
-```
+The map points to the verified listing for **RCCG Praise Tabernacle Ogombo**,
+Ogunremi Street, Eti-Osa, Lagos. The embed is built from the listing name and
+address, so it needs no API key.
 
-Then replace the role, name and biography text. Keep the order: Pastor,
-Pastor's Wife, Assistant Pastor.
-
-### Catch Up gallery - `watch-events.html`
-
-The gallery updates automatically from `/api/youtube-videos`. Each card shows
-its real YouTube title above a 16:9 thumbnail with a red play button and links
-to its own individual video. Desktop uses four columns and two rows, tablet
-uses two columns, and mobile uses one column.
-
-The eight cards are the emergency fallback structure. The API fills them in
-order and hides any surplus cards if fewer than eight public videos are
-available. To update the fallback, edit `CHURCH_VIDEOS` in `script.js` and keep
-the static `href` and `data-video-id` values in the same order.
-
-### Google Maps - `contacts.html`
-
-The map now points to the verified Google Maps listing for **RCCG Praise
-Tabernacle Ogombo**, CJX6+57Q, Ogunremi St, Eti-Osa, Lagos. The embed is built
-from the listing name and address, so it stays correct without an API key.
-
-To swap in a different pin later:
+To swap the pin later:
 
 1. Open the place on Google Maps.
 2. Choose **Share -> Embed a map -> Copy HTML**.
@@ -428,37 +446,27 @@ To swap in a different pin later:
 
 The script builds the iframe automatically. An `https://` URL is required.
 
-### Contact form configuration
-
-Set `CHURCH_EMAIL` and `CONTACT_FROM_EMAIL` in the hosting dashboard with the
-real church email addresses. Never put them in the HTML.
-
 ---
 
 ## 7. Verification checklist
 
-Tested locally with the development server:
-
-- Both carousels autoplay and support previous/next arrows, dots, keyboard
-  arrows and swipe.
-- The service schedule renders as three centered columns with a short rule
-  above each heading, and is identical on the Home and Watch & Events pages.
-- Watch Live card keeps its 16:9 area and falls back cleanly.
-- Footer address appears below the logo and church name.
-- Three pastor portraits render in the required order with names below.
-- Eight gallery cards render 4x2 on desktop, 2 columns on tablet and one
-  column on mobile, with titles above thumbnails.
-- All eight thumbnails load at 1280x720 and every card links to its own video.
-- The homepage latest card follows the first video returned by the API.
-- Catch Up dropdown link jumps to `#catch-up`.
-- The verified Google Maps listing loads responsively beside the contact form
-  on desktop, stacks below it on smaller screens, and the placeholder remains
-  visible until the map is ready.
-- Contact form validation, loading state, success and error states.
+- The desktop header is sticky: it stays visible while scrolling, and only the
+  top social bar scrolls away.
+- The mobile menu opens full-screen, closes with the X, with Escape and on
+  navigation.
+- The Watch & Events dropdown opens on click and closes when clicking outside.
+- Both carousels autoplay and support arrows, dots, keyboard arrows and swipe.
+- The service schedule is identical on the Home and Watch & Events pages.
+- The homepage Watch section states plainly that services are not streamed
+  live.
+- RCCG-wide programmes appear on Watch & Events only, with no parish claim.
+- Giving shows the three accounts exactly as supplied.
+- No horizontal scrolling at 390px, 768px, 1024px or 1280px.
+- Footer shows the address, phone, email, office hours and privacy note.
+- Contact form validation, loading, success and error states.
 - Invalid submissions are rejected by the API.
 - Duplicate submissions are prevented while a request is in flight.
 - The form never reports success when the API returns an error.
 
-Lighthouse (Accessibility, Best Practices, SEO) should be re-run after the final
-content is added, because real images, names and addresses will change the
-audit results.
+Lighthouse (Accessibility, Best Practices, SEO) should be re-run after the
+final photograph is added, because real images change the audit results.

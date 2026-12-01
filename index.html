@@ -20,7 +20,7 @@
         content="A place of worship, prayer, faith and fellowship."
     >
     <meta property="og:type" content="website">
-    <meta property="og:image" content="./image%20copy.png">
+    <meta property="og:image" content="./assets/church/church-building.jpg">
 
     <link rel="icon" type="image/png" href="./image.png">
 
@@ -90,7 +90,7 @@
 
         <div class="header-container">
 
-            <a href="homepage.html" class="brand">
+            <a href="index.html" class="brand">
                 <img
                     src="./image.png"
                     alt="Redeemed Christian Church of God logo"
@@ -120,7 +120,7 @@
             <!-- MAIN NAVIGATION -->
             <nav class="main-navigation" id="main-navigation" aria-label="Main navigation">
 
-                <a href="homepage.html" class="nav-link active" aria-current="page">Home</a>
+                <a href="index.html" class="nav-link active" aria-current="page">Home</a>
 
                 <a href="about.html" class="nav-link">About</a>
 
@@ -147,6 +147,10 @@
                     </div>
                 </div>
 
+                <a href="house-fellowships.html" class="nav-link">Fellowships</a>
+
+                <a href="giving.html" class="nav-link">Giving</a>
+
                 <a href="contacts.html" class="nav-link">Contact</a>
 
                 <a
@@ -155,7 +159,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Watch Live
+                    Watch on YouTube
                 </a>
 
             </nav>
@@ -170,10 +174,10 @@
         <!-- EVENT IMAGE CAROUSEL -->
         <!--
             TO ADD A SLIDE: duplicate one complete <article class="carousel-slide"> block.
-            TO USE A REAL PHOTO: replace the <div class="carousel-placeholder ..."> element
-            with:
-                <img src="your-event-photo.jpg" alt="Description of the event">
+            Each slide shows a poster with a blurred copy of the same image behind it,
+            so portrait flyers stay fully visible in the wide carousel band.
             The arrows, dots, autoplay and swipe gestures are generated automatically.
+            Replace the two poster images when more photographs are supplied.
         -->
         <section class="event-carousel-section" aria-label="Church event photo highlights">
 
@@ -194,75 +198,60 @@
                             <article
                                 class="carousel-slide"
                                 aria-roledescription="slide"
-                                aria-label="Slide 1 of 5"
+                                aria-label="Slide 1 of 3: Children Church Christmas Party"
                             >
-                                <div class="carousel-placeholder carousel-theme-1">
-                                    <span class="carousel-number">01</span>
-                                    <span class="carousel-kicker">EVENT PHOTO 1</span>
-                                    <p class="carousel-placeholder-title">Church event photo</p>
-                                    <p class="carousel-placeholder-note">
-                                        Replace this slide with a picture from a previous or upcoming event.
-                                    </p>
+                                <div class="carousel-poster">
+                                    <img
+                                        class="carousel-poster-bg"
+                                        src="./assets/events/children-christmas-party-2026.jpg"
+                                        alt=""
+                                        aria-hidden="true"
+                                    >
+                                    <img
+                                        class="carousel-poster-fg"
+                                        src="./assets/events/children-christmas-party-2026.jpg"
+                                        alt="Poster for the Children Church Christmas Party on 13 December 2026"
+                                    >
                                 </div>
                             </article>
 
                             <article
                                 class="carousel-slide"
                                 aria-roledescription="slide"
-                                aria-label="Slide 2 of 5"
+                                aria-label="Slide 2 of 3: Share Joy With Others"
                             >
-                                <div class="carousel-placeholder carousel-theme-2">
-                                    <span class="carousel-number">02</span>
-                                    <span class="carousel-kicker">EVENT PHOTO 2</span>
-                                    <p class="carousel-placeholder-title">Church event photo</p>
-                                    <p class="carousel-placeholder-note">
-                                        Replace this slide with a picture from a previous or upcoming event.
-                                    </p>
+                                <div class="carousel-poster">
+                                    <img
+                                        class="carousel-poster-bg"
+                                        src="./assets/events/share-joy-with-others-2026.jpg"
+                                        alt=""
+                                        aria-hidden="true"
+                                    >
+                                    <img
+                                        class="carousel-poster-fg"
+                                        src="./assets/events/share-joy-with-others-2026.jpg"
+                                        alt="Poster for the Welfare Department Share Joy With Others outreach on 20 December 2026"
+                                    >
                                 </div>
                             </article>
 
                             <article
                                 class="carousel-slide"
                                 aria-roledescription="slide"
-                                aria-label="Slide 3 of 5"
+                                aria-label="Slide 3 of 3: Faith Clinic"
                             >
-                                <div class="carousel-placeholder carousel-theme-3">
-                                    <span class="carousel-number">03</span>
-                                    <span class="carousel-kicker">EVENT PHOTO 3</span>
-                                    <p class="carousel-placeholder-title">Church event photo</p>
-                                    <p class="carousel-placeholder-note">
-                                        Replace this slide with a picture from a previous or upcoming event.
-                                    </p>
-                                </div>
-                            </article>
-
-                            <article
-                                class="carousel-slide"
-                                aria-roledescription="slide"
-                                aria-label="Slide 4 of 5"
-                            >
-                                <div class="carousel-placeholder carousel-theme-4">
-                                    <span class="carousel-number">04</span>
-                                    <span class="carousel-kicker">EVENT PHOTO 4</span>
-                                    <p class="carousel-placeholder-title">Church event photo</p>
-                                    <p class="carousel-placeholder-note">
-                                        Replace this slide with a picture from a previous or upcoming event.
-                                    </p>
-                                </div>
-                            </article>
-
-                            <article
-                                class="carousel-slide"
-                                aria-roledescription="slide"
-                                aria-label="Slide 5 of 5"
-                            >
-                                <div class="carousel-placeholder carousel-theme-5">
-                                    <span class="carousel-number">05</span>
-                                    <span class="carousel-kicker">EVENT PHOTO 5</span>
-                                    <p class="carousel-placeholder-title">Church event photo</p>
-                                    <p class="carousel-placeholder-note">
-                                        Replace this slide with a picture from a previous or upcoming event.
-                                    </p>
+                                <div class="carousel-poster">
+                                    <img
+                                        class="carousel-poster-bg"
+                                        src="./assets/events/faith-clinic.jpg"
+                                        alt=""
+                                        aria-hidden="true"
+                                    >
+                                    <img
+                                        class="carousel-poster-fg"
+                                        src="./assets/events/faith-clinic.jpg"
+                                        alt="Poster for Faith Clinic, which holds every Thursday at The Olive Center"
+                                    >
                                 </div>
                             </article>
 
@@ -304,8 +293,8 @@
         <section class="hero">
 
             <img
-                src="./image copy.png"
-                alt="A congregation gathered together in worship"
+                src="./assets/church/church-building.jpg"
+                alt="The Praise Tabernacle church building in Ogombo, Lagos"
                 class="hero-image"
                 fetchpriority="high"
             >
@@ -337,7 +326,7 @@
                         rel="noopener noreferrer"
                         class="button button-outline"
                     >
-                        Watch Live
+                        Watch on YouTube
                     </a>
 
                 </div>
@@ -385,11 +374,37 @@
 
                 <div class="welcome-image">
                     <img
-                        src="./image copy.png"
-                        alt="Members of a church congregation worshipping together"
+                        src="./assets/church/church-building.jpg"
+                        alt="The Praise Tabernacle church building in Ogombo, Lagos"
                         loading="lazy"
                     >
                 </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOTTO SCRIPTURE -->
+        <section class="scripture-band" aria-label="Our church motto scripture">
+
+            <div class="section-container">
+
+                <blockquote class="scripture-quote">
+
+                    <p class="scripture-verse">
+                        Ye have not chosen me, but I have chosen you, and
+                        ordained you, that ye should go and bring forth
+                        fruit, and that your fruit should remain: that
+                        whatsoever ye shall ask of the Father in my name,
+                        he may give it you.
+                    </p>
+
+                    <cite class="scripture-reference">
+                        John 15:16 <span>KJV</span>
+                    </cite>
+
+                </blockquote>
 
             </div>
 
@@ -406,7 +421,6 @@
                 <div class="service-categories">
 
                     <!-- SUNDAY SERVICES -->
-                    <!-- Replace each placeholder name and time with the confirmed details. -->
                     <article class="service-category">
 
                         <span class="service-rule" aria-hidden="true"></span>
@@ -415,21 +429,26 @@
 
                         <ul class="service-list">
                             <li>
-                                <span class="service-name">First service name to be added</span>
+                                <span class="service-name">Early Risers &mdash; 1st Service</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">8:00am &ndash; 9:00am</span>
                             </li>
                             <li>
-                                <span class="service-name">Second service name to be added</span>
+                                <span class="service-name">Sunday School</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">9:00am &ndash; 9:50am</span>
                             </li>
                             <li>
-                                <span class="service-name">Sunday school name to be added</span>
+                                <span class="service-name">Praise Service &mdash; 2nd Service</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">10:00am &ndash; 11:30am</span>
                             </li>
                         </ul>
+
+                        <p class="service-note">
+                            On combined service Sundays, Sunday School moves
+                            to 8:00am &ndash; 8:50am.
+                        </p>
 
                     </article>
 
@@ -443,16 +462,21 @@
 
                         <ul class="service-list">
                             <li>
-                                <span class="service-name">Weekday service name to be added</span>
+                                <span class="service-name">Digging Deep</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">Tue, 6:30pm &ndash; 7:30pm</span>
                             </li>
                             <li>
-                                <span class="service-name">Additional weekday service name</span>
+                                <span class="service-name">Faith Clinic</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">Thu, 6:30pm &ndash; 7:30pm</span>
                             </li>
                         </ul>
+
+                        <p class="service-note">
+                            Both hold at The Olive Center, our church
+                            building on Ogunremi Street.
+                        </p>
 
                     </article>
 
@@ -466,21 +490,26 @@
 
                         <ul class="service-list">
                             <li>
-                                <span class="service-name">Special service name to be added</span>
+                                <span class="service-name">Thanksgiving Sunday</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">1st Sun, 9:00am</span>
                             </li>
                             <li>
-                                <span class="service-name">Additional special service name</span>
+                                <span class="service-name">Youths &amp; Young Adults Sunday</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">3rd Sun, both services</span>
                             </li>
                             <li>
-                                <span class="service-name">Third special service name</span>
+                                <span class="service-name">Holy Communion</span>
                                 <span class="service-separator" aria-hidden="true">&ndash;</span>
-                                <span class="service-time">Time to be confirmed</span>
+                                <span class="service-time">1st Sun, 5:00pm</span>
                             </li>
                         </ul>
+
+                        <p class="service-note">
+                            Thanksgiving Sunday is a combined morning service
+                            and replaces the two Sunday services.
+                        </p>
 
                     </article>
 
@@ -501,14 +530,14 @@
 
                     <h2>
                         Stay Connected.
-                        <span>Watch Live.</span>
+                        <span>Watch Online.</span>
                     </h2>
 
                     <p>
-                        Can't join us in person? You can still be part
-                        of our worship experience. Follow our YouTube
-                        channel to watch our services and stay connected
-                        with Praise Tabernacle.
+                        Our services are not streamed live yet, but you can
+                        still share in the ministry. Follow our YouTube
+                        channel to watch messages and stay connected with
+                        Praise Tabernacle.
                     </p>
 
                     <a
@@ -628,10 +657,6 @@
 
                 </div>
 
-                <!--
-                    CHURCH ADDRESS PLACEHOLDER
-                    Replace the two lines below with the confirmed church address.
-                -->
                 <address class="footer-address">
                     <span class="footer-address-icon" aria-hidden="true">⌖</span>
                     <span>
@@ -640,6 +665,12 @@
                     </span>
                 </address>
 
+                <div class="footer-contact">
+                    <a href="tel:+2348139963392">+234 813 996 3392</a>
+                    <a href="mailto:rccgpraisetabernacleogombo1@gmail.com">rccgpraisetabernacleogombo1@gmail.com</a>
+                    <p>Office hours: Sundays, 8:00am &ndash; 12:00pm</p>
+                </div>
+
             </div>
 
 
@@ -647,10 +678,13 @@
 
                 <h3>Quick Links</h3>
 
-                <a href="homepage.html" class="active" aria-current="page">Home</a>
+                <a href="index.html" class="active" aria-current="page">Home</a>
                 <a href="about.html">About</a>
                 <a href="watch-events.html">Watch &amp; Events</a>
+                <a href="house-fellowships.html">House Fellowships</a>
+                <a href="giving.html">Giving</a>
                 <a href="contacts.html">Contact</a>
+                <a href="faq.html">Questions</a>
 
             </div>
 
@@ -693,6 +727,11 @@
             <p>
                 © <span id="current-year"></span>
                 Praise Tabernacle, RCCG Ogombo. All rights reserved.
+            </p>
+
+            <p class="footer-privacy">
+                We only use the details you send us to reply to your
+                enquiry, and we never share them with anyone else.
             </p>
 
         </div>
