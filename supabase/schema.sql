@@ -144,9 +144,6 @@ create table if not exists public.events (
 -- Events may be all-day (a date with no published time).
 alter table public.events add column if not exists all_day boolean not null default false;
 
--- Carousel slides carry their own alt text for screen readers.
-alter table public.carousel_slides add column if not exists alt_text text default '';
-
 -- ---------------------------------------------------------
 -- Homepage carousel
 -- ---------------------------------------------------------
@@ -165,6 +162,9 @@ create table if not exists public.carousel_slides (
     updated_at timestamptz not null default now(),
     updated_by uuid
 );
+
+-- Carousel slides carry their own alt text for screen readers.
+alter table public.carousel_slides add column if not exists alt_text text default '';
 
 -- ---------------------------------------------------------
 -- Sermons and media
