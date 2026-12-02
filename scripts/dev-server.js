@@ -69,7 +69,7 @@ if (process.env.CONTACT_DEV_MODE === undefined) {
 const contactHandler = require(path.join(ROOT, "api", "contact.js"));
 const youtubeHandler = require(path.join(ROOT, "api", "youtube-videos.js"));
 const contentHandler = require(path.join(ROOT, "api", "content.js"));
-const adminHandler = require(path.join(ROOT, "api", "admin", "[...path].js"));
+const adminHandler = require(path.join(ROOT, "api", "admin.js"));
 
 const MIME_TYPES = {
     ".html": "text/html; charset=utf-8",

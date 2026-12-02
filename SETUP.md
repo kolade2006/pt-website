@@ -26,7 +26,7 @@ small serverless functions in `api/`, with **no npm dependencies**.
 | Verified Google Maps embed | `contacts.html` (form left, map right, above the footer) |
 | Working contact form | `contacts.html` + `api/contact.js` |
 | Automatic YouTube video feed | `api/youtube-videos.js` |
-| Private admin dashboard and CMS | `admin/` + `api/admin/[...path].js` |
+| Private admin dashboard and CMS | `admin/` + `api/admin.js` |
 | Published-only public content feed | `api/content.js` + `js/content.js` |
 
 ---

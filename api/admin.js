@@ -31,9 +31,9 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const db = require("../_lib/db");
-const auth = require("../_lib/auth");
-const content = require("../_lib/content");
+const db = require("./_lib/db");
+const auth = require("./_lib/auth");
+const content = require("./_lib/content");
 const {
     HttpError,
     sendJson,
@@ -41,7 +41,7 @@ const {
     cleanText,
     isEmail,
     parseDate
-} = require("../_lib/http");
+} = require("./_lib/http");
 
 const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 const LAGOS_OFFSET = "+01:00";
@@ -1157,7 +1157,15 @@ module.exports = async function handler(req, res) {
     res.setHeader("X-Frame-Options", "DENY");
 
     const url = new URL(req.url, "http://localhost");
-    const segments = url.pathname.replace(/^\/api\/admin\/?/, "").split("/").filter(Boolean);
+
+    // Plain Vercel functions only match one dynamic path segment, so
+    // vercel.json rewrites /api/admin/* to /api/admin?rest=* and the rest of
+    // the route travels in the query string. Local development keeps using
+    // the original pathname.
+    const rest = url.searchParams.get("rest");
+    const routePath =
+        rest === null ? url.pathname.replace(/^\/api\/admin\/?/, "") : rest;
+    const segments = routePath.split("/").filter(Boolean);
     const route = segments[0] || "";
     const method = String(req.method || "GET").toUpperCase();
 

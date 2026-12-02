@@ -48,6 +48,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/admin/:path*",
+      "destination": "/api/admin?rest=:path*"
+    },
+    {
       "source": "/",
       "has": [
         {
