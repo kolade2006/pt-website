@@ -428,11 +428,38 @@ async function insert(table, rows) {
         return localInsert(table, list);
     }
 
+    // PostgREST requires every object in a bulk insert to have exactly the
+    // same keys. Rows that omit an optional field (for example a service with
+    // no note) would otherwise fail the whole batch, so fill the gaps with
+    // null and let the database defaults apply where relevant.
+    const keys = [];
+
+    list.forEach(function (row) {
+        Object.keys(row || {}).forEach(function (key) {
+            if (keys.indexOf(key) === -1) {
+                keys.push(key);
+            }
+        });
+    });
+
+    const normalized = list.map(function (row) {
+        const next = {};
+
+        keys.forEach(function (key) {
+            next[key] =
+                row && Object.prototype.hasOwnProperty.call(row, key)
+                    ? row[key]
+                    : null;
+        });
+
+        return next;
+    });
+
     return (
         (await supabaseRequest(table, {
             method: "POST",
             filters: [],
-            body: list,
+            body: normalized,
             prefer: "return=representation"
         })) || []
     );

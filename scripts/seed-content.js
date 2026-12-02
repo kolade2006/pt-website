@@ -415,9 +415,15 @@ async function main() {
     console.log("");
 
     const settingsRows = await db.select("site_settings", {});
+    const savedSettings = settingsRows[0];
 
-    if (settingsRows.length) {
+    // schema.sql creates an empty row so the dashboard always has a form.
+    // Fill it from the verified register when it has not been configured yet.
+    if (savedSettings && savedSettings.address_line1) {
         console.log("  = Church information: already saved, skipped");
+    } else if (savedSettings) {
+        await db.update("site_settings", SETTINGS, [["id", "eq", 1]]);
+        console.log("  + Church information: saved");
     } else {
         await db.insert("site_settings", SETTINGS);
         console.log("  + Church information: saved");
