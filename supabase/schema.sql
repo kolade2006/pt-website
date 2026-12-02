@@ -30,6 +30,28 @@ end;
 $$;
 
 -- ---------------------------------------------------------
+-- Contact form messages
+-- ---------------------------------------------------------
+-- Used by api/contact.js when SUPABASE_URL and the service-role key are set.
+-- Email delivery can still work without this table.
+
+create table if not exists public.contact_messages (
+    id uuid primary key default gen_random_uuid(),
+    full_name text not null,
+    email text not null,
+    phone text,
+    subject text not null,
+    message text not null,
+    status text not null default 'unread'
+        check (status in ('unread', 'read', 'archived')),
+    source text not null default 'website',
+    created_at timestamptz not null default now()
+);
+
+comment on table public.contact_messages is
+    'Messages submitted through the Praise Tabernacle website contact form.';
+
+-- ---------------------------------------------------------
 -- Church information (one row only)
 -- ---------------------------------------------------------
 
@@ -389,6 +411,8 @@ create index if not exists pastors_status_idx on public.pastors (status);
 create index if not exists activity_created_at_idx on public.activity_log (created_at desc);
 create index if not exists sessions_admin_idx on public.admin_sessions (admin_id);
 create index if not exists sessions_token_idx on public.admin_sessions (token_hash);
+create index if not exists contact_messages_created_at_idx on public.contact_messages (created_at desc);
+create index if not exists contact_messages_status_idx on public.contact_messages (status);
 
 -- ---------------------------------------------------------
 -- Lock everything down
