@@ -645,8 +645,54 @@ function applyCuratedVideos() {
     return applyVideos(CHURCH_VIDEOS);
 }
 
+function youtubeIdFromUrl(url) {
+    const value = String(url || "").trim();
+    const patterns = [
+        /[?&]v=([A-Za-z0-9_-]{6,})/,
+        /youtu\.be\/([A-Za-z0-9_-]{6,})/,
+        /youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/,
+        /youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/
+    ];
+
+    for (let index = 0; index < patterns.length; index += 1) {
+        const match = value.match(patterns[index]);
+
+        if (match) {
+            return match[1];
+        }
+    }
+
+    return "";
+}
+
 async function loadAutomaticVideos() {
     try {
+        if (window.PT_CONTENT_READY) {
+            await window.PT_CONTENT_READY;
+        }
+
+        const cmsMedia =
+            window.PT_CONTENT_DATA && Array.isArray(window.PT_CONTENT_DATA.media)
+                ? window.PT_CONTENT_DATA.media
+                : [];
+
+        const cmsVideos = cmsMedia
+            .map(function (item) {
+                return {
+                    videoId: item.youtube_id || youtubeIdFromUrl(item.youtube_url),
+                    title: item.title,
+                    thumbnail: item.thumbnail_url || ""
+                };
+            })
+            .filter(function (item) {
+                return item.videoId;
+            });
+
+        if (cmsVideos.length > 0) {
+            applyVideos(cmsVideos);
+            return;
+        }
+
         const response = await fetch("/api/youtube-videos?limit=8", {
             headers: { Accept: "application/json" }
         });
@@ -953,16 +999,10 @@ function initStickyHeader() {
         return;
     }
 
-    const desktop = window.matchMedia("(min-width: 901px)");
     let ticking = false;
 
     function update() {
         ticking = false;
-
-        if (!desktop.matches) {
-            header.classList.remove("is-stuck");
-            return;
-        }
 
         const stuck = header.getBoundingClientRect().top <= 0;
 
@@ -980,7 +1020,6 @@ function initStickyHeader() {
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    desktop.addEventListener("change", update);
     update();
 }
 
@@ -989,11 +1028,25 @@ function initStickyHeader() {
 // INITIALISE
 // =========================================
 
-document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
-    setupEventCarousel(carousel);
-});
 initStickyHeader();
 initMapEmbed();
 initContactForm();
-applyCuratedVideos();
-loadAutomaticVideos();
+
+// Wait for the published CMS content before building the carousels and video
+// gallery. When the CMS is unavailable the promise resolves without changes and
+// the static markup is used exactly as before.
+const contentReady = window.PT_CONTENT_READY || Promise.resolve();
+
+contentReady.finally(function () {
+    document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
+        if (carousel.getAttribute("data-carousel-ready") === "true") {
+            return;
+        }
+
+        carousel.setAttribute("data-carousel-ready", "true");
+        setupEventCarousel(carousel);
+    });
+
+    applyCuratedVideos();
+    loadAutomaticVideos();
+});

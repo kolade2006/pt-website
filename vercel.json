@@ -1,6 +1,72 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "rccgpraisetabernacle.org"
+        }
+      ],
+      "destination": "https://admin.rccgpraisetabernacle.org/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "rccgpraisetabernacle.org"
+        }
+      ],
+      "destination": "https://admin.rccgpraisetabernacle.org/",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rccgpraisetabernacle.org"
+        }
+      ],
+      "destination": "https://admin.rccgpraisetabernacle.org/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rccgpraisetabernacle.org"
+        }
+      ],
+      "destination": "https://admin.rccgpraisetabernacle.org/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.rccgpraisetabernacle.org"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.rccgpraisetabernacle.org"
+        }
+      ],
+      "destination": "/admin/index.html"
+    },
     {
       "source": "/",
       "destination": "/index.html"
@@ -17,6 +83,15 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

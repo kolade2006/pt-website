@@ -68,6 +68,8 @@ if (process.env.CONTACT_DEV_MODE === undefined) {
 // Load the handlers after the environment has been prepared.
 const contactHandler = require(path.join(ROOT, "api", "contact.js"));
 const youtubeHandler = require(path.join(ROOT, "api", "youtube-videos.js"));
+const contentHandler = require(path.join(ROOT, "api", "content.js"));
+const adminHandler = require(path.join(ROOT, "api", "admin", "[...path].js"));
 
 const MIME_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -105,7 +107,8 @@ function serveStatic(req, res, pathname) {
     if (
         requested.split("/").some(function (part) {
             return part.startsWith(".");
-        })
+        }) ||
+        /^\/(api|scripts|supabase)(\/|$)/.test(requested)
     ) {
         res.statusCode = 404;
         res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -190,6 +193,28 @@ const server = http.createServer(function (req, res) {
                     message: "Unexpected server error.",
                     videos: []
                 });
+            }
+        });
+        return;
+    }
+
+    if (pathname === "/api/content") {
+        Promise.resolve(contentHandler(req, res)).catch(function (error) {
+            console.error("[dev] content handler error:", error);
+
+            if (!res.headersSent) {
+                sendJson(res, 500, { ok: false, message: "Unexpected server error." });
+            }
+        });
+        return;
+    }
+
+    if (pathname === "/api/admin" || pathname.startsWith("/api/admin/")) {
+        Promise.resolve(adminHandler(req, res)).catch(function (error) {
+            console.error("[dev] admin handler error:", error);
+
+            if (!res.headersSent) {
+                sendJson(res, 500, { ok: false, message: "Unexpected server error." });
             }
         });
         return;

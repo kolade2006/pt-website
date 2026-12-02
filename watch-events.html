@@ -370,7 +370,7 @@
 
                 <h2 class="service-heading">Our Services</h2>
 
-                <div class="service-categories">
+                <div class="service-categories" data-cms-services>
 
                     <!-- SUNDAY SERVICES -->
                     <article class="service-category">
@@ -496,7 +496,7 @@
 
                     <div class="carousel-viewport">
 
-                        <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-track" data-carousel-track data-cms-slides>
 
                             <article
                                 class="carousel-slide"
@@ -586,6 +586,10 @@
                     <div class="carousel-dots" data-carousel-dots></div>
 
                 </div>
+
+
+                <!-- Event details from the dashboard. Hidden until published events load. -->
+                <div class="event-grid cms-events" data-cms-events hidden></div>
 
 
             </div>
@@ -776,6 +780,7 @@
     </footer>
 
 
+    <script src="./js/content.js"></script>
     <script src="./script.js"></script>
 </body>
 </html>

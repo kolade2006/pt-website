@@ -2,10 +2,12 @@
   "name": "praise-tabernacle-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Praise Tabernacle, RCCG Ogombo website with serverless contact form and YouTube integration.",
+  "description": "Praise Tabernacle, RCCG Ogombo website with a private CMS dashboard, serverless contact form and YouTube integration.",
   "scripts": {
     "dev": "node scripts/dev-server.js",
-    "start": "node scripts/dev-server.js"
+    "start": "node scripts/dev-server.js",
+    "seed": "node scripts/seed-content.js",
+    "admin:create": "node scripts/admin-create.js"
   },
   "engines": {
     "node": ">=18"

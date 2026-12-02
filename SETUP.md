@@ -26,6 +26,8 @@ small serverless functions in `api/`, with **no npm dependencies**.
 | Verified Google Maps embed | `contacts.html` (form left, map right, above the footer) |
 | Working contact form | `contacts.html` + `api/contact.js` |
 | Automatic YouTube video feed | `api/youtube-videos.js` |
+| Private admin dashboard and CMS | `admin/` + `api/admin/[...path].js` |
+| Published-only public content feed | `api/content.js` + `js/content.js` |
 
 ---
 
@@ -54,6 +56,16 @@ real delivery.
 A plain static preview still works for every page, but the form will show an
 honest "could not send" message until the API is running.
 
+The dashboard is served at:
+
+```
+http://localhost:5503/admin/
+```
+
+In local development the CMS stores data in `.dev/cms-db.json` (gitignored).
+Seed the verified church content once with `npm run seed`, then create the first
+owner with `npm run admin:create`. See section 8 for the full dashboard guide.
+
 ---
 
 ## 3. Hosting and deployment
@@ -67,8 +79,17 @@ recommended deployment is **Vercel**:
 4. Add the environment variables from `.env.example` in
    **Project Settings -> Environment Variables**.
 5. Deploy. Vercel serves the HTML/CSS/JS files and automatically exposes
-   `api/contact.js` and `api/youtube-videos.js`. The included `vercel.json`
-   rewrites `/` to `index.html` and adds basic security headers.
+   `api/contact.js`, `api/youtube-videos.js`, `api/content.js` and the admin
+   router. The included `vercel.json` rewrites `/` to `index.html`, routes the
+   admin hostname to `/admin/index.html`, redirects `/admin` on the public
+   hostname to the dashboard hostname, and adds basic security headers.
+6. In **Project Settings -> Domains**, add both:
+   - `rccgpraisetabernacle.org` (and `www` if used) - the public website
+   - `admin.rccgpraisetabernacle.org` - the private dashboard
+
+   Both point at the same Vercel project. The admin hostname must have a valid
+   DNS record before the dashboard is reachable in production. No DNS changes
+   are made by this repository.
 
 The same functions run on any Node 18+ host that supports the `(req, res)`
 handler shape. Netlify would require moving them to `netlify/functions` and
@@ -351,6 +372,11 @@ message appears instead of a broken image.
 Every page carries the church's own verified content. No section is rendered
 just to hold a promise, and no text is invented.
 
+The dashboard is now the normal way to change this content. The static HTML
+remains a complete, verified fallback: if the CMS or its database is
+unavailable, every page keeps working exactly as written here. Only published
+records from `GET /api/content` are applied on top.
+
 ### 6.1 The one photograph still missing - `about.html`
 
 Pastor Abimbola Akintolu's portrait is the only placeholder left on the site.
@@ -381,13 +407,15 @@ page, then update the register.
 Each slide uses the poster treatment: a blurred copy of the same image sits
 behind the original, so portrait flyers stay fully visible in the wide band.
 
-To add a slide, duplicate one `<article class="carousel-slide">` block and
-change both `src` values and the `alt` text. Dots, arrows, autoplay, keyboard
-and swipe support are generated automatically by `script.js`.
+Slides are managed under **Homepage Carousel** in the dashboard. A published
+slide needs an image, optional title, subtitle and call to action, and alt text.
+Dots, arrows, autoplay, keyboard and swipe support are generated automatically
+by `script.js`. The static blocks in the HTML are the fallback.
 
 ### 6.4 Service schedule - `index.html` and `watch-events.html`
 
-The same three-column markup appears on both pages, so edit both together:
+Services are managed under **Service Schedules** in the dashboard. The same
+three-column layout appears on both pages. The static markup is the fallback:
 
 - **Sunday** - Early Risers 8:00-9:00am, Sunday School 9:00-9:50am, Praise
   Service 10:00-11:30am.
@@ -408,19 +436,22 @@ Each row is:
 
 ### 6.5 Giving - `giving.html`
 
-Three Zenith Bank accounts: Tithes and Offering, Building Project and Welfare.
-Copy the numbers character for character. They are displayed with
-`user-select: all` so a visitor can copy one with a single click, and they must
-never be reformatted, spaced or shortened.
+Giving accounts are owner-only in the dashboard. Three Zenith Bank accounts:
+Tithes and Offering, Building Project and Welfare. Copy the numbers character
+for character. They are displayed with `user-select: all` so a visitor can copy
+one with a single click, and they must never be reformatted, spaced or
+shortened. Changing an account number asks for a second confirmation and writes
+to the activity log.
 
 There is no online payment button, because the church does not collect payments
 online.
 
 ### 6.6 House fellowships - `house-fellowships.html`
 
-Seven centres, each with its address, leader and phone number. Six meet in
-homes across Ogombo and Ajah; Double Portion meets online. No meeting times are
-shown until they are confirmed.
+Managed under **House Fellowships** in the dashboard. Seven centres, each with
+its address, leader and phone number. Six meet in homes across Ogombo and Ajah;
+Double Portion meets online. No meeting times are shown until they are
+confirmed.
 
 ### 6.7 Contact details
 
@@ -428,8 +459,9 @@ Phone and WhatsApp: `+234 813 996 3392`.
 Email: `rccgpraisetabernacleogombo1@gmail.com`.
 Office hours: Sundays, 8:00am - 12:00pm.
 
-These appear in the footer of every page and on `contacts.html`. Change them in
-all eight places if they ever change.
+These appear in the footer of every page and on `contacts.html`. The owner can
+change them once under **Church Information** in the dashboard; the public
+runtime updates every occurrence. The static values remain the fallback.
 
 ### 6.8 Google Maps - `contacts.html`
 
@@ -450,10 +482,14 @@ The script builds the iframe automatically. An `https://` URL is required.
 
 ## 7. Verification checklist
 
-- The desktop header is sticky: it stays visible while scrolling, and only the
-  top social bar scrolls away.
+- The header is sticky on desktop and mobile: the navigation stays visible
+  while scrolling, and only the top social bar scrolls away.
 - The mobile menu opens full-screen, closes with the X, with Escape and on
-  navigation.
+  navigation, and its overlay sits above the sticky header.
+- Anchor links land below the sticky header on both desktop and mobile.
+- Published CMS content appears on the public pages, and drafts do not.
+- With `/api/content` blocked, every page still shows its built-in content and
+  the carousels still work.
 - The Watch & Events dropdown opens on click and closes when clicking outside.
 - Both carousels autoplay and support arrows, dots, keyboard arrows and swipe.
 - The service schedule is identical on the Home and Watch & Events pages.
@@ -470,3 +506,113 @@ The script builds the iframe automatically. An `https://` URL is required.
 
 Lighthouse (Accessibility, Best Practices, SEO) should be re-run after the
 final photograph is added, because real images change the audit results.
+
+---
+
+## 8. Admin dashboard and CMS
+
+The dashboard lives in the same repository and the same Vercel project as the
+public website. It is served on its own hostname:
+
+```
+https://admin.rccgpraisetabernacle.org
+```
+
+Local development uses `http://localhost:5503/admin/`. There is no link to the
+dashboard in the public navigation, and the dashboard is marked `noindex`.
+
+### 8.1 One-time setup
+
+1. Run `supabase/schema.sql` in the Supabase SQL editor. It creates every CMS
+   table, enables Row Level Security, adds the public-read `media` bucket, and
+   creates the activity log and rate-limit tables.
+2. Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to `.env` locally and to
+   Vercel. The service-role key stays server-side only.
+3. Seed the verified content:
+
+   ```bash
+   npm run seed
+   ```
+
+   Seeding is idempotent. A table that already contains rows is left untouched,
+   so it cannot overwrite dashboard edits.
+4. Create the first owner:
+
+   ```bash
+   npm run admin:create
+   ```
+
+   You can pass values non-interactively:
+
+   ```bash
+   npm run admin:create -- --email office@example.com --name "Church Office"
+   ```
+
+   There is no public registration. The script is the only way to create the
+   first owner. Every later administrator is created from **Administrator
+   Management**.
+5. Sign in and choose a new password when prompted. Temporary passwords are
+   single-use and must be changed on first login.
+
+### 8.2 Roles
+
+| Role | Can do |
+| --- | --- |
+| Owner | Everything, including Giving, Church Information, Settings and Administrator Management |
+| Editor | Events, carousel, sermons/media, announcements, FAQ, services, pastors and gallery |
+
+Editors cannot open Giving, Church Information, Settings or Administrator
+Management, and the server enforces the same rule. A role change or deactivation
+revokes that administrator's existing sessions.
+
+### 8.3 Content workflow
+
+- Every managed item is **draft**, **published** or **archived**.
+- Only published items are returned by `GET /api/content` and shown publicly.
+- The preview button shows how an item will look before publishing.
+- Every create, update, publish, unpublish, delete and password change writes an
+  entry to the activity log.
+- Giving changes require a second confirmation and are always logged.
+- Deleting is permanent; archiving is the safer option for records that may be
+  needed later.
+
+### 8.4 Security model
+
+- Passwords are hashed with `scrypt` and a per-password salt.
+- Sessions are server-side rows; the browser receives a random token in an
+  `HttpOnly`, `SameSite=Lax` cookie. Only a hash of the token is stored.
+- Every state-changing request needs the session-bound CSRF token and passes an
+  Origin check.
+- Login attempts are rate-limited per email address and IP address.
+- Cookies are marked `Secure` in production.
+- No credentials are hardcoded, and there is no public sign-up.
+- Uploads accept JPEG, PNG, WebP and GIF only, are size-limited, and are
+  re-encoded where possible. SVG uploads are rejected.
+
+### 8.5 Media uploads
+
+Images are resized in the browser before upload, then stored in the Supabase
+`media` bucket. The returned path is root-absolute (`/assets/...`). Local
+development without Supabase writes to `assets/uploads/`, which is gitignored.
+
+### 8.6 Public fallback
+
+`js/content.js` requests `GET /api/content` once per page load. If the request
+fails, times out or returns an unexpected shape, it leaves the static HTML
+untouched. This means the public site keeps working when Supabase, the API or
+the network is unavailable. The API response is cached briefly
+(`s-maxage=30`) so publishing takes effect within about a minute.
+
+### 8.7 Troubleshooting
+
+- **The dashboard says the database is not configured.** Add
+  `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, then redeploy.
+- **Login says the account is locked or rate-limited.** Wait for the window to
+  expire, or review the `rate_limits` table.
+- **A published item does not appear.** Confirm its status is published, its
+  start/expiry window includes now (announcements), and wait up to a minute for
+  the cached content response.
+- **An uploaded image is missing.** Confirm the `media` bucket exists and is
+  public, then re-upload the image.
+- **The admin hostname shows the public site.** Check the hostname is added in
+  Vercel and that `vercel.json` was deployed with the latest commit.

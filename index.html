@@ -193,7 +193,7 @@
 
                     <div class="carousel-viewport">
 
-                        <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-track" data-carousel-track data-cms-slides>
 
                             <article
                                 class="carousel-slide"
@@ -385,6 +385,19 @@
         </section>
 
 
+        <!-- ANNOUNCEMENTS BAND -->
+        <!-- Rendered by js/content.js only when a published announcement is active. -->
+        <section class="announcements-section" data-cms-announcements-section hidden>
+            <div class="section-container">
+                <div class="announcements-heading">
+                    <p class="section-label">ANNOUNCEMENTS</p>
+                    <h2>What&rsquo;s New</h2>
+                </div>
+                <div class="announcement-list" data-cms-announcements></div>
+            </div>
+        </section>
+
+
         <!-- MOTTO SCRIPTURE -->
         <section class="scripture-band" aria-label="Our church motto scripture">
 
@@ -418,7 +431,7 @@
 
                 <h2 class="service-heading">Our Services</h2>
 
-                <div class="service-categories">
+                <div class="service-categories" data-cms-services>
 
                     <!-- SUNDAY SERVICES -->
                     <article class="service-category">
@@ -740,6 +753,7 @@
 
 
     <!-- JAVASCRIPT -->
+    <script src="./js/content.js"></script>
     <script src="./script.js"></script>
 
 </body>

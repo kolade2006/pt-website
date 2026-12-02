@@ -15,3 +15,6 @@ node_modules/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local CMS uploads (development only)
+assets/uploads/
