@@ -373,7 +373,7 @@ const PASTORS = [
     {
         name: "Pastor Abimbola Akintolu",
         role: "WIFE OF THE PASTOR IN CHARGE",
-        photo_url: ""
+        photo_url: "/assets/pastors/pastor-abimbola-akintolu.jpg"
     },
     {
         name: "Pastor Godswill Ihrieoma",
